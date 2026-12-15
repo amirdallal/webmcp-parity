@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1298" viewBox="0 0 720 1298" role="img" aria-labelledby="sig-webmcpparity-ln-t sig-webmcpparity-ln-d">
+<title id="sig-webmcpparity-ln-t">webmcp-parity: Do your WebMCP tools do what your buttons do?</title>
+<desc id="sig-webmcpparity-ln-d">webmcp-parity: Do your WebMCP tools do what your buttons do? Without it: Agents call your page's tools; People click the buttons; No test compares the two. What it does: Path 1: call the tool; Path 2: run your click steps; Compares reply and both pages. With it: Reply unlike the page: fails; Paths end differently: fails; Tool contract changed: fails.</desc>
+<defs><pattern id="sig-webmcpparity-ln-g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#e7ecea"/></pattern></defs>
+<rect x="1" y="1" width="718" height="1296" rx="26" fill="#ffffff" stroke="#d5ddd9" stroke-width="1.5"/>
+<rect x="1" y="1" width="718" height="1296" rx="26" fill="url(#sig-webmcpparity-ln-g)"/>
+<rect x="36" y="30" width="44" height="44" rx="11" fill="#0f6e5c"/>
+<text x="58" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">ad</text>
+<text x="96" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#55655f" text-anchor="start" letter-spacing="1.6">AMIR DALLAL · OPEN SOURCE</text>
+<text x="96" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#14211d" text-anchor="start">webmcp-parity</text>
+<line x1="36" y1="100" x2="684" y2="100" stroke="#d5ddd9" stroke-width="1"/>
+<rect x="36" y="128" width="648" height="268" rx="18" fill="#fdf3e6" stroke="#a85d00" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="72" y="128" width="56" height="5" rx="2.5" fill="#a85d00"/>
+<text x="72" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#a85d00" text-anchor="start" letter-spacing="1.6">WITHOUT IT</text>
+<text x="72" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#14211d" text-anchor="start">Two ways into your page</text>
+<g transform="translate(85.5 259.25) scale(1.35)"><circle cx="0" cy="0" r="10" fill="#fdf3e6" stroke="#a85d00" stroke-width="2"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#a85d00" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="115.2" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#14211d" text-anchor="start">Agents call your page's tools</text>
+<g transform="translate(85.5 303.25) scale(1.35)"><circle cx="0" cy="0" r="10" fill="#fdf3e6" stroke="#a85d00" stroke-width="2"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#a85d00" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="115.2" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#14211d" text-anchor="start">People click the buttons</text>
+<g transform="translate(85.5 347.25) scale(1.35)"><circle cx="0" cy="0" r="10" fill="#fdf3e6" stroke="#a85d00" stroke-width="2"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#a85d00" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="115.2" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#14211d" text-anchor="start">No test compares the two</text>
+<line x1="360.0" y1="408" x2="360.0" y2="444" stroke="#0f6e5c" stroke-width="4" stroke-linecap="round"/><path d="M349.0 434 L360.0 448 L371.0 434" fill="none" stroke="#0f6e5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="468" width="648" height="268" rx="18" fill="#cfe6df" opacity="0.55"/>
+<rect x="36" y="462" width="648" height="268" rx="18" fill="#0f6e5c"/>
+<text x="72" y="508" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="1.6">WHAT IT DOES</text>
+<text x="72" y="550" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">Same start, two paths</text>
+<g transform="translate(85.5 593.25) scale(1.35)"><circle cx="0" cy="0" r="4.5" fill="#ffffff"/></g>
+<text x="115.2" y="602" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#ffffff" text-anchor="start">Path 1: call the tool</text>
+<g transform="translate(85.5 637.25) scale(1.35)"><circle cx="0" cy="0" r="4.5" fill="#ffffff"/></g>
+<text x="115.2" y="646" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#ffffff" text-anchor="start">Path 2: run your click steps</text>
+<g transform="translate(85.5 681.25) scale(1.35)"><circle cx="0" cy="0" r="4.5" fill="#ffffff"/></g>
+<text x="115.2" y="690" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#ffffff" text-anchor="start">Compares reply and both pages</text>
+<line x1="360.0" y1="742" x2="360.0" y2="778" stroke="#0f6e5c" stroke-width="4" stroke-linecap="round"/><path d="M349.0 768 L360.0 782 L371.0 768" fill="none" stroke="#0f6e5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="796" width="648" height="268" rx="18" fill="#e7f4eb" stroke="#1d7a3e" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="72" y="796" width="56" height="5" rx="2.5" fill="#1d7a3e"/>
+<text x="72" y="842" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#1d7a3e" text-anchor="start" letter-spacing="1.6">WITH IT</text>
+<text x="72" y="884" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#14211d" text-anchor="start">Each mismatch fails</text>
+<g transform="translate(85.5 927.25) scale(1.35)"><circle cx="0" cy="0" r="10" fill="#1d7a3e"/><path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3.6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="115.2" y="936" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#14211d" text-anchor="start">Reply unlike the page: fails</text>
+<g transform="translate(85.5 971.25) scale(1.35)"><circle cx="0" cy="0" r="10" fill="#1d7a3e"/><path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3.6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="115.2" y="980" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#14211d" text-anchor="start">Paths end differently: fails</text>
+<g transform="translate(85.5 1015.25) scale(1.35)"><circle cx="0" cy="0" r="10" fill="#1d7a3e"/><path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3.6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="115.2" y="1024" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#14211d" text-anchor="start">Tool contract changed: fails</text>
+<text x="36" y="1134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" fill="#14211d" text-anchor="start">Do your WebMCP tools do</text>
+<text x="36" y="1186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" fill="#14211d" text-anchor="start">what your buttons do?</text>
+<text x="36" y="1224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="500" fill="#55655f" text-anchor="start">A Playwright helper. Point it at your</text>
+<text x="36" y="1254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="500" fill="#55655f" text-anchor="start">own pages, not other sites.</text>
+</svg>

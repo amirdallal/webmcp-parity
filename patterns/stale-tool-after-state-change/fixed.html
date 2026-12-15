@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stale tool after state change (fixed)</title>
+</head>
+<body>
+  <!-- Fixture for pattern stale-tool-after-state-change, FIXED variant.
+       The button and the tool share cancelOrder(), which asks whether the order can still be cancelled. -->
+  <main>
+    <h1>Your order</h1>
+    <p>Status: <span data-testid="status">Processing</span></p>
+    <p data-testid="note"></p>
+    <div id="actions"><button type="button" id="cancel">Cancel order</button></div>
+  </main>
+
+  <script type="module">
+    const state = { status: 'Processing' };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const SHIPPED_NOTE = 'This order has shipped, so it can no longer be cancelled.';
+    const canCancel = () => state.status === 'Processing';
+
+    function render() {
+      $('status').textContent = state.status;
+      $('note').textContent = state.status === 'Shipped' ? SHIPPED_NOTE : '';
+      // The UI takes the action away as soon as it no longer applies.
+      if (!canCancel()) document.getElementById('actions').replaceChildren();
+    }
+
+    // One function for both paths: the rule lives here, checked at the moment of the call.
+    function cancelOrder() {
+      if (!canCancel()) return { ok: false, text: SHIPPED_NOTE };
+      state.status = 'Cancelled';
+      render();
+      return { ok: true, text: `Order cancelled. Status: ${state.status}.` };
+    }
+
+    document.getElementById('cancel').addEventListener('click', () => { cancelOrder(); });
+
+    // Stands in for the server's answer arriving a moment after load: the order has shipped.
+    setTimeout(() => { state.status = 'Shipped'; render(); }, 200);
+
+    // Registered on load, while the order could still be cancelled.
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'cancel_order',
+      description: 'Cancel this order.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        const r = cancelOrder();
+        return { content: [{ type: 'text', text: r.text }], isError: !r.ok };
+      },
+    });
+  </script>
+</body>
+</html>

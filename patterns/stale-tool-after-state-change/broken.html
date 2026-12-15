@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stale tool after state change (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern stale-tool-after-state-change, BROKEN variant.
+       The page loads the order as Processing, then hears it has shipped and takes the Cancel button
+       away. The cancel tool, registered on load, stays and still cancels. Fictional order, no external hosts. -->
+  <main>
+    <h1>Your order</h1>
+    <p>Status: <span data-testid="status">Processing</span></p>
+    <p data-testid="note"></p>
+    <div id="actions"><button type="button" id="cancel">Cancel order</button></div>
+  </main>
+
+  <script type="module">
+    const state = { status: 'Processing' };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const SHIPPED_NOTE = 'This order has shipped, so it can no longer be cancelled.';
+    const canCancel = () => state.status === 'Processing';
+
+    function render() {
+      $('status').textContent = state.status;
+      $('note').textContent = state.status === 'Shipped' ? SHIPPED_NOTE : '';
+      // The UI takes the action away as soon as it no longer applies.
+      if (!canCancel()) document.getElementById('actions').replaceChildren();
+    }
+
+    function cancelOrder() {
+      state.status = 'Cancelled';
+      render();
+    }
+
+    document.getElementById('cancel').addEventListener('click', () => { if (canCancel()) cancelOrder(); });
+
+    // Stands in for the server's answer arriving a moment after load: the order has shipped.
+    setTimeout(() => { state.status = 'Shipped'; render(); }, 200);
+
+    // Registered on load, while the order could still be cancelled.
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'cancel_order',
+      description: 'Cancel this order.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        // BUG: the tool never asks whether the order can still be cancelled.
+        cancelOrder();
+        return { content: [{ type: 'text', text: `Order cancelled. Status: ${state.status}.` }] };
+      },
+    });
+  </script>
+</body>
+</html>

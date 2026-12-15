@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign in</title>
+</head>
+<body>
+  <!-- A fictional sign-in page for the docs examples. No password: the button sets the session
+       cookie that account.html looks for. Served at https://shop.test/signin.html by site.ts. -->
+  <main>
+    <h1>Sign in</h1>
+    <button type="button" id="signin">Sign in as Sample User</button>
+  </main>
+  <script>
+    document.getElementById('signin').addEventListener('click', () => {
+      document.cookie = 'session=sample-user; path=/; secure';
+      location.href = '/account.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+result-honesty/tool-threw (default severity: medium)
+  The tool threw instead of returning a result, so the agent gets no answer (Chromium tells it only "Tool execution failed.").
+  tool call:   add_to_cart {}
+  tool result: the tool threw (OperationError: Tool execution failed.)
+  the browser reported: OperationError: Tool execution failed.
+Next step:
+  Catch the failure in execute() and return { content: [{ type: "text", text: <what went wrong> }], isError: true }.

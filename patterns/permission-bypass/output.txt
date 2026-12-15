@@ -1,0 +1,15 @@
+effect-parity/state-diverged (default severity: high)
+  The tool path and the UI path ended in different states, so an agent and a person get different outcomes.
+  tool call:   delete_item {"id":"i1"}
+  tool result: "Deleted \"Q3 plan\". 2 items left."
+  state read by: your state function
+  differences:
+    items:
+      only after the UI path: Q3 plan
+    count:
+      tool path: "2"
+      UI path:   "3"
+Next step:
+  Make the tool and the UI call the same function, so both apply the same rules.
+  If the difference comes from state outside the browser (a server cart, a database), add a reset hook:
+  test.use({ webmcpParity: { reset } }), so both paths start equal.

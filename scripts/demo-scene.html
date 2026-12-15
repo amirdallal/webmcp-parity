@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>webmcp-parity demo scene</title>
+<!-- The stage for the GIFs in docs/media/. scripts/record-demo.mjs fills it with real output and steps it
+     frame by frame through window.show(state). Nothing here is typed by hand into the recording. -->
+<style>
+  :root { --bg: #f6f8fa; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --term: #0d1117; --tink: #e6edf3;
+          --red: #ff7b72; --green: #3fb950; --hl: #fff8c5; --mono: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; height: 720px; background: var(--bg); color: var(--ink); font: 17px/1.4 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  .top { height: 64px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--line); background: #fff; }
+  .top b { font-size: 20px; margin-right: 16px; }
+  .caption { font-size: 19px; }
+  .grid { display: grid; grid-template-columns: 450px 1fr; gap: 16px; padding: 16px; height: 656px; }
+  .left { display: grid; grid-template-rows: auto auto; align-content: start; gap: 16px; min-height: 0; }
+  .pane { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 0; }
+  .tab { font: 13px var(--mono); color: var(--muted); padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  pre { margin: 0; padding: 10px 12px; font: 13px/1.5 var(--mono); white-space: pre; }
+  .word { border-radius: 3px; padding: 0 1px; }
+  .word.hl { background: var(--hl); outline: 2px solid #d4a72c; }
+  .store img { display: block; width: 100%; }
+  .term { background: var(--term); color: var(--tink); border-color: var(--term); }
+  .term .tab { background: #161b22; border-color: #30363d; color: #8b949e; }
+  .term pre { font-size: 12px; line-height: 1.4; }
+  .red { color: var(--red); } .green { color: var(--green); } .dim { color: #8b949e; } .cursor { background: var(--tink); }
+</style>
+</head>
+<body>
+  <div class="top"><b>webmcp-parity</b><span class="caption" id="caption"></span></div>
+  <div class="grid">
+    <div class="left">
+      <div class="pane"><div class="tab" id="code-tab">first-red-check.spec.ts</div><pre id="code"></pre></div>
+      <div class="pane store"><div class="tab" id="store-tab">the demo store (Sample Shop, made up)</div><img id="store" alt=""></div>
+    </div>
+    <div class="pane term"><div class="tab">terminal</div><pre id="term"></pre></div>
+  </div>
+<script>
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // A line's colour comes from what the real output says, never from the recording script's wishes.
+  const tone = (l) => /^\s*(x\s|\d+ failed|Error: )/.test(l) ? 'red' : /^\s*(ok\s|\d+ passed)/.test(l) ? 'green' : /^\s*(Running|>|\||\d+ \|)/.test(l) ? 'dim' : '';
+  // A scene may rename the two left tabs and widen the code column (px); left out, the first demo's layout stays.
+  window.setup = async ({ code, store, codeTab, storeTab, columns }) => {
+    window.CODE = code;
+    const img = document.getElementById('store');
+    img.src = store;
+    await img.decode();
+    if (codeTab) document.getElementById('code-tab').textContent = codeTab;
+    if (storeTab) document.getElementById('store-tab').textContent = storeTab;
+    if (columns) document.querySelector('.grid').style.gridTemplateColumns = `${columns}px 1fr`;
+  };
+  // A frame may swap the page picture (`store`, a file URL); it stays until another frame swaps it.
+  window.show = async ({ caption, word, highlight, term, cursor, store }) => {
+    const img = document.getElementById('store');
+    if (store && img.src !== store) { img.src = store; await img.decode(); }
+    document.getElementById('caption').textContent = caption;
+    const [before, after] = window.CODE.split('__WORD__');
+    document.getElementById('code').innerHTML = `${esc(before)}<span class="word${highlight ? ' hl' : ''}">${esc(word)}</span>${esc(after)}`;
+    document.getElementById('term').innerHTML = term.map((l) => `<span class="${tone(l)}">${esc(l)}</span>`).join('\n') + (cursor ? '<span class="cursor"> </span>' : '');
+  };
+</script>
+</body>
+</html>

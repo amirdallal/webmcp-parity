@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Validation path differs (fixed)</title>
+</head>
+<body>
+  <!-- Fixture for pattern validation-path-differs, FIXED variant.
+       The form and the tool share one function, so both enforce the limit. -->
+  <main>
+    <h1>Sample mug</h1>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p role="status" data-testid="message"></p>
+    <label>Quantity <input id="qty" type="number" value="1"></label>
+    <button type="button" id="add">Add</button>
+  </main>
+
+  <script type="module">
+    const LIMIT = 5;
+    const state = { cart: 0 };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const render = () => { $('cart-count').textContent = String(state.cart); };
+
+    // One function for both paths: the fix.
+    function addToCart(quantity) {
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > LIMIT) {
+        $('message').textContent = `You can add at most ${LIMIT} mugs at a time.`;
+        return { ok: false, text: $('message').textContent };
+      }
+      state.cart += quantity;
+      $('message').textContent = `Added ${quantity}.`;
+      render();
+      return { ok: true, text: `Added ${quantity}. Cart has ${state.cart} items.` };
+    }
+
+    document.getElementById('add').addEventListener('click', () => {
+      addToCart(Number(document.getElementById('qty').value));
+    });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add sample mugs to the cart.',
+      inputSchema: { type: 'object', properties: { quantity: { type: 'integer' } }, required: ['quantity'] },
+      async execute({ quantity }) {
+        const r = addToCart(quantity);
+        return { content: [{ type: 'text', text: r.text }], isError: !r.ok };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "webmcp-parity pattern front matter",
+  "description": "The keys a pattern's README.md front matter may hold. Unknown keys fail. id, severity, browsers and since are derived, never written.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "summary", "check", "surface", "expect"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 70, "description": "What goes wrong, in plain words. Equals the README's H1." },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 120, "description": "One sentence." },
+    "check": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "The name of a registered check (validated against the code)." },
+    "surface": { "type": "string", "enum": ["imperative", "declarative"] },
+    "expect": { "type": "string", "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*$", "description": "The reason code broken.html must fail with; it must belong to `check`." },
+    "also_passes": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }, "description": "Other checks that must PASS on broken.html." },
+    "upstream": { "type": "string", "pattern": "^https://", "description": "A public issue reporting this kind of bug." },
+    "start_cookies": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]+=[A-Za-z0-9._~%-]+$" }, "description": "Cookies (name=value) set on the test page's browser context before any check runs, so both paths start with them: a sign-in or a role, say." }
+  }
+}

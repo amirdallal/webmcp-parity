@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample mug, saved for later</title>
+</head>
+<body>
+  <!-- A fictional page for the docs examples (choose what to compare). Saving prints a basket
+       code and a clock time that differ on every run, so the two paths never match word for word.
+       Served at https://shop.test/saved.html by site.ts. -->
+  <main>
+    <h1>Sample mug</h1>
+    <button type="button" id="save">Save for later</button>
+    <p>Saved: <span data-testid="saved-count">0</span></p>
+    <p role="status" data-testid="message"></p>
+    <aside><p>Basket <span data-testid="basket"></span></p></aside>
+  </main>
+
+  <script type="module">
+    const basket = Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, 'X');
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    $('basket').textContent = basket;
+    let saved = 0;
+
+    function saveForLater() {
+      saved += 1;
+      const time = new Date().toTimeString().slice(0, 8);
+      $('saved-count').textContent = String(saved);
+      $('message').textContent = `Saved at ${time} to basket ${basket}.`;
+      return `Saved. ${saved} saved for later.`;
+    }
+
+    document.getElementById('save').addEventListener('click', () => { saveForLater(); });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'save_for_later',
+      description: 'Save the sample mug for later.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        return { content: [{ type: 'text', text: saveForLater() }] };
+      },
+    });
+  </script>
+</body>
+</html>

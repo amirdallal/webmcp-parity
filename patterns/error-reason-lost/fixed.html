@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Error reason lost (fixed)</title>
+</head>
+<body>
+  <!-- Fixture for pattern error-reason-lost, FIXED variant.
+       The tool catches the failure and returns the page's reason as an error result. -->
+  <main>
+    <h1>Sample mug</h1>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p role="status" id="notice"></p>
+    <button type="button" id="add">Add to cart</button>
+  </main>
+
+  <script type="module">
+    const state = { cart: 0, stock: 0 };
+    const render = () => {
+      document.querySelector('[data-testid="cart-count"]').textContent = String(state.cart);
+    };
+    // Throws with a reason a person can act on, like many cart functions do.
+    function addToCart() {
+      if (state.stock < 1) throw new Error('The sample mug is out of stock.');
+      state.stock -= 1;
+      state.cart += 1;
+      render();
+    }
+
+    document.getElementById('add').addEventListener('click', () => {
+      try {
+        addToCart();
+      } catch (err) {
+        document.getElementById('notice').textContent = err.message;
+      }
+    });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug to the cart.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        try {
+          addToCart();
+        } catch (err) {
+          return { content: [{ type: 'text', text: `Could not add: ${err.message}` }], isError: true };
+        }
+        return { content: [{ type: 'text', text: `Added. Cart has ${state.cart} items.` }] };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wrong count in result (fixed)</title>
+</head>
+<body>
+  <!-- Fixture for pattern wrong-count-in-result, FIXED variant.
+       The tool's result reads the same cart the page renders. -->
+  <main>
+    <h1>Sample mug, $8.00</h1>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p>Total: $<span data-testid="total">0.00</span></p>
+    <button type="button" id="add">Add to cart</button>
+  </main>
+
+  <script type="module">
+    const PRICE = 8;
+    const state = { cart: 0 };
+    const render = () => {
+      document.querySelector('[data-testid="cart-count"]').textContent = String(state.cart);
+      document.querySelector('[data-testid="total"]').textContent = (state.cart * PRICE).toFixed(2);
+    };
+    function addToCart() {
+      state.cart += 1;
+      render();
+    }
+
+    document.getElementById('add').addEventListener('click', () => { addToCart(); });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug to the cart.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        addToCart();
+        const count = state.cart;
+        const total = (count * PRICE).toFixed(2);
+        return { content: [{ type: 'text', text: `Added. Cart has ${count} items, total $${total}.` }] };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

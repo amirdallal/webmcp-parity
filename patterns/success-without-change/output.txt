@@ -1,0 +1,8 @@
+result-honesty/claim-not-shown (default severity: medium)
+  The tool reported success, but nothing on the page changed.
+  tool call:   add_to_cart {}
+  tool result: "Added. Cart has 1 items."
+  the page looks exactly as it did before the call.
+Next step:
+  Make the tool change the page the same way the UI does (call the same function), or return isError: true when it did nothing.
+  If the tool only reads data, mark it read-only (annotations.readOnlyHint) or set expectsChange: false in the case.

@@ -1,0 +1,52 @@
+{
+  "webmcpParityContracts": 1,
+  "tools": [
+    {
+      "name": "add_to_cart",
+      "description": "Add a product to the cart.",
+      "inputSchema": {
+        "properties": {
+          "qty": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "sku": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "type": "object"
+      },
+      "annotations": {}
+    },
+    {
+      "name": "checkout",
+      "description": "Pay for the cart.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {}
+    },
+    {
+      "name": "search_products",
+      "description": "Find products by name.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+# Copy to .github/workflows/npm-publish.yml in a public npm package repo. The file name matters: npm trusts this exact
+# workflow file (the "Workflow filename" field on npmjs.com), so renaming it breaks publishing.
+#
+# npm trusted publishing: npm trusts this workflow through GitHub's OIDC token, with no long-lived npm token anywhere.
+# Never add a NODE_AUTH_TOKEN: a token that is set is used instead of OIDC.
+# Provenance is only generated for a PUBLIC repo and package; `--provenance` makes a private-repo run fail instead of
+# publishing without it. GitHub runs this file as it stands at the release's tag, so the owner's tag ruleset and the
+# `npm` environment (kit/release/RELEASE.md) are what stop an edited copy on another branch from publishing.
+name: publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  # Dependency code (install scripts, tests, the build) runs here, with no OIDC permission and no secret.
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the ancestry check below needs main's history
+          persist-credentials: false
+
+      - name: The tagged commit is on main
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "the release tag points at a commit that is not on main"; exit 1; }
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false # never restore a cache into a release build
+
+      - name: Release tag and repository.url match package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          want="v$(node -p 'require("./package.json").version')"
+          [ "$TAG" = "$want" ] || { echo "release tag $TAG does not match package.json ($want)"; exit 1; }
+          url=$(node -p 'const r=require("./package.json").repository; (typeof r==="string"?r:(r&&r.url)||"")')
+          url=${url#git+}; url=${url%.git}
+          [ "$url" = "https://github.com/$GITHUB_REPOSITORY" ] \
+            || { echo "package.json repository.url is '$url', npm provenance needs https://github.com/$GITHUB_REPOSITORY"; exit 1; }
+
+      - run: npm ci
+      - run: npm test
+      - run: npm pack --pack-destination dist
+
+      - name: Exactly one tarball
+        run: '[ "$(ls dist/*.tgz | wc -l)" = 1 ] || { ls dist; echo "expected one .tgz in dist/"; exit 1; }'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Publishes the tarball the build job made. No checkout, no install, no lifecycle scripts: nothing here runs
+  # dependency code while the OIDC token can be requested.
+  publish:
+    needs: build
+    # npm trusted publishing does not support self-hosted runners.
+    runs-on: ubuntu-latest
+    # Required gate: the owner creates this environment with a required reviewer and the deployment rule "tags v*"
+    # BEFORE the first release (GitHub would otherwise create it unprotected), and enters `npm` on npmjs.com.
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: npm is new enough for trusted publishing (11.5.1+)
+        run: |
+          v=$(npm --version)
+          node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a==11&&(b>5||(b==5&&c>=1)))?0:1)' "$v" \
+            || { echo "npm $v is older than 11.5.1, which trusted publishing needs"; exit 1; }
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: dist
+
+      # A GitHub prerelease goes to the `next` dist-tag, never to `latest`.
+      - name: Publish with provenance
+        env:
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          tag=latest
+          if [ "$PRERELEASE" = "true" ]; then tag=next; fi
+          npm publish dist/*.tgz --provenance --access public --ignore-scripts --tag "$tag"

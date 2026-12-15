@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Partial update (fixed)</title>
+</head>
+<body>
+  <!-- Fixture for pattern partial-update, FIXED variant.
+       The tool and the button call the same full update. -->
+  <main>
+    <h1>Sample mug, $8.00</h1>
+    <p>Cart: <span id="count">1</span> items</p>
+    <p>Total: $<span id="total">8.00</span></p>
+    <p id="shipping" hidden>Free shipping on this order.</p>
+    <button type="button" id="add">Add to cart</button>
+  </main>
+
+  <script type="module">
+    const PRICE = 8;
+    const state = { cart: 1 };
+    function renderAll() {
+      document.getElementById('count').textContent = String(state.cart);
+      document.getElementById('total').textContent = (state.cart * PRICE).toFixed(2);
+      document.getElementById('shipping').hidden = state.cart * PRICE < 15;
+    }
+    function addToCart() {
+      state.cart += 1;
+      renderAll();
+    }
+
+    document.getElementById('add').addEventListener('click', () => { addToCart(); });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug to the cart.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        addToCart();
+        return { content: [{ type: 'text', text: `Added. Cart has ${state.cart} items.` }] };
+      },
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

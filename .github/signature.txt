@@ -1,0 +1,21 @@
+webmcp-parity  ·  Do your WebMCP tools do what your buttons do?
+
+╭─ WITHOUT IT ──────────────────────╮
+│ ✗ Agents call your page's tools   │
+│ ✗ People click the buttons        │
+│ ✗ No test compares the two        │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ SAME START, TWO PATHS ───────────╮
+│ • Path 1: call the tool           │
+│ • Path 2: run your click steps    │
+│ • Compares reply and both pages   │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ WITH IT ─────────────────────────╮
+│ ✓ Reply unlike the page: fails    │
+│ ✓ Paths end differently: fails    │
+│ ✓ Tool contract changed: fails    │
+╰───────────────────────────────────╯

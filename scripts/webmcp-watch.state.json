@@ -1,0 +1,516 @@
+{
+  "checkedAt": "2026-12-14",
+  "sources": {
+    "chrome": {
+      "items": {
+        "chrome-147": {
+          "t": "Chrome 147"
+        },
+        "chrome-147#providecontext-clearcontext-removed": {
+          "t": "Remove provideContext and clearContext"
+        },
+        "chrome-148": {
+          "t": "Chrome 148"
+        },
+        "chrome-148#toolparamtitle-removed": {
+          "t": "Remove toolparamtitle attribute"
+        },
+        "chrome-148#unregister-tool-signal": {
+          "t": "Replace unregisterTool with AbortSignal in registerTool"
+        },
+        "chrome-149": {
+          "t": "Chrome 149"
+        },
+        "chrome-149#untrusted-content-hint": {
+          "t": "Add untrustedContentHint member to ToolAnnotations"
+        },
+        "chrome-150": {
+          "t": "Chrome 150"
+        },
+        "chrome-150#navigator-modelcontext-deprecated": {
+          "t": "Deprecate navigator.modelContext in favor of document.modelContext"
+        },
+        "chrome-151": {
+          "t": "Chrome 151"
+        },
+        "chrome-151#registertool-promise": {
+          "t": "Return a Promise from registerTool"
+        },
+        "chrome-152": {
+          "t": "Chrome 152"
+        },
+        "chrome-152#navigator-modelcontext-removed": {
+          "t": "Remove navigator.modelContext"
+        },
+        "chrome-153": {
+          "t": "Chrome 153"
+        },
+        "chrome-153#execute-abort-signal": {
+          "t": "Pass AbortSignal to ModelContextTool execute function"
+        },
+        "chrome-154": {
+          "t": "Chrome 154"
+        },
+        "chrome-154#consequential-hint": {
+          "t": "Add consequentialHint member to ToolAnnotations"
+        },
+        "chrome-155": {
+          "t": "Chrome 155"
+        },
+        "chrome-155#executetool-input-arguments": {
+          "t": "Change executeTool input arguments type"
+        },
+        "chrome-155#inputschema-type": {
+          "t": "Change RegisteredTool inputSchema type"
+        },
+        "chrome-156": {
+          "t": "Chrome 156"
+        },
+        "chrome-156#debugging-annotation": {
+          "t": "Add debugging member to ToolAnnotations"
+        },
+        "chrome-156#ontoolactivated-ontoolcancel": {
+          "t": "Relocate ontoolactivated and ontoolcancel to document.modelContext"
+        },
+        "chrome-159": {
+          "t": "Chrome 159"
+        },
+        "chrome-159#output-schema": {
+          "t": "Add outputSchema support in registerTool"
+        },
+        "chrome-160": {
+          "t": "Chrome 160"
+        },
+        "chrome-160#tool-interface": {
+          "t": "New Tool interface replaces RegisteredTool dictionary"
+        },
+        "chrome-160#waitfortoolsuntil": {
+          "t": "Add waitForToolsUntil method to document.modelContext"
+        }
+      }
+    },
+    "playwright-notes": {
+      "items": {
+        "version-110": {
+          "t": "Version 1.10",
+          "v": "Chromium 90.0.4430.0"
+        },
+        "version-111": {
+          "t": "Version 1.11",
+          "v": "Chromium 92.0.4498.0"
+        },
+        "version-112": {
+          "t": "Version 1.12",
+          "v": "Chromium 93.0.4530.0, Firefox 89.0"
+        },
+        "version-113": {
+          "t": "Version 1.13",
+          "v": "Chromium 93.0.4576.0, Firefox 90.0"
+        },
+        "version-114": {
+          "t": "Version 1.14",
+          "v": "Chromium 94.0.4595.0, Firefox 91.0"
+        },
+        "version-115": {
+          "t": "Version 1.15",
+          "v": "Chromium 96.0.4641.0, Firefox 92.0"
+        },
+        "version-116": {
+          "t": "Version 1.16",
+          "v": "Chromium 97.0.4666.0, Firefox 93.0"
+        },
+        "version-117": {
+          "t": "Version 1.17",
+          "v": ""
+        },
+        "version-118": {
+          "t": "Version 1.18",
+          "v": "Chromium 99.0.4812.0, Firefox 95.0"
+        },
+        "version-119": {
+          "t": "Version 1.19",
+          "v": "Chromium 100.0.4863.0, Firefox 96.0.1"
+        },
+        "version-120": {
+          "t": "Version 1.20",
+          "v": "Chromium 101.0.4921.0, Firefox 97.0.1"
+        },
+        "version-121": {
+          "t": "Version 1.21",
+          "v": "Chromium 101.0.4951.26, Firefox 98.0.2"
+        },
+        "version-122": {
+          "t": "Version 1.22",
+          "v": ""
+        },
+        "version-123": {
+          "t": "Version 1.23",
+          "v": ""
+        },
+        "version-124": {
+          "t": "Version 1.24",
+          "v": ""
+        },
+        "version-125": {
+          "t": "Version 1.25",
+          "v": "Chromium 105.0.5195.19, Firefox 103.0"
+        },
+        "version-126": {
+          "t": "Version 1.26",
+          "v": "Chromium 106.0.5249.30, Firefox 104.0"
+        },
+        "version-127": {
+          "t": "Version 1.27",
+          "v": "Chromium 107.0.5304.18, Firefox 105.0.1"
+        },
+        "version-128": {
+          "t": "Version 1.28",
+          "v": "Chromium 108.0.5359.29, Firefox 106.0"
+        },
+        "version-129": {
+          "t": "Version 1.29",
+          "v": "Chromium 109.0.5414.46, Firefox 107.0"
+        },
+        "version-130": {
+          "t": "Version 1.30",
+          "v": "Chromium 110.0.5481.38, Firefox 108.0.2"
+        },
+        "version-131": {
+          "t": "Version 1.31",
+          "v": "Chromium 111.0.5563.19, Firefox 109.0"
+        },
+        "version-132": {
+          "t": "Version 1.32",
+          "v": "Chromium 112.0.5615.29, Firefox 111.0"
+        },
+        "version-133": {
+          "t": "Version 1.33",
+          "v": "Chromium 113.0.5672.53, Firefox 112.0"
+        },
+        "version-134": {
+          "t": "Version 1.34",
+          "v": "Chromium 114.0.5735.26, Firefox 113.0"
+        },
+        "version-135": {
+          "t": "Version 1.35",
+          "v": "Chromium 115.0.5790.13, Firefox 113.0"
+        },
+        "version-136": {
+          "t": "Version 1.36",
+          "v": "Chromium 115.0.5790.75, Firefox 115.0"
+        },
+        "version-137": {
+          "t": "Version 1.37",
+          "v": "Chromium 116.0.5845.82, Firefox 115.0"
+        },
+        "version-138": {
+          "t": "Version 1.38",
+          "v": "Chromium 117.0.5938.62, Firefox 117.0"
+        },
+        "version-139": {
+          "t": "Version 1.39",
+          "v": "Chromium 119.0.6045.9, Firefox 118.0.1"
+        },
+        "version-140": {
+          "t": "Version 1.40",
+          "v": "Chromium 120.0.6099.28, Firefox 119.0"
+        },
+        "version-141": {
+          "t": "Version 1.41",
+          "v": "Chromium 121.0.6167.57, Firefox 121.0"
+        },
+        "version-142": {
+          "t": "Version 1.42",
+          "v": "Chromium 123.0.6312.4, Firefox 123.0"
+        },
+        "version-143": {
+          "t": "Version 1.43",
+          "v": "Chromium 124.0.6367.8, Firefox 124.0"
+        },
+        "version-144": {
+          "t": "Version 1.44",
+          "v": "Chromium 125.0.6422.14, Firefox 125.0.1"
+        },
+        "version-145": {
+          "t": "Version 1.45",
+          "v": "Chromium 127.0.6533.5, Firefox 127.0"
+        },
+        "version-146": {
+          "t": "Version 1.46",
+          "v": "Chromium 128.0.6613.18, Firefox 128.0"
+        },
+        "version-147": {
+          "t": "Version 1.47",
+          "v": "Chromium 129.0.6668.29, Firefox 130.0"
+        },
+        "version-148": {
+          "t": "Version 1.48",
+          "v": "Chromium 130.0.6723.19, Firefox 130.0"
+        },
+        "version-149": {
+          "t": "Version 1.49",
+          "v": "Chromium 131.0.6778.33, Firefox 132.0"
+        },
+        "version-150": {
+          "t": "Version 1.50",
+          "v": "Chromium 133.0.6943.16, Firefox 134.0"
+        },
+        "version-151": {
+          "t": "Version 1.51",
+          "v": "Chromium 134.0.6998.35, Firefox 135.0"
+        },
+        "version-152": {
+          "t": "Version 1.52",
+          "v": "Chromium 136.0.7103.25, Firefox 137.0"
+        },
+        "version-153": {
+          "t": "Version 1.53",
+          "v": "Chromium 138.0.7204.4, Firefox 139.0"
+        },
+        "version-154": {
+          "t": "Version 1.54",
+          "v": "Chromium 139.0.7258.5, Firefox 140.0.2"
+        },
+        "version-155": {
+          "t": "Version 1.55",
+          "v": "Chromium 140.0.7339.16, Firefox 141.0"
+        },
+        "version-156": {
+          "t": "Version 1.56",
+          "v": "Chromium 141.0.7390.37, Firefox 142.0.1"
+        },
+        "version-157": {
+          "t": "Version 1.57",
+          "v": "Chromium 143.0.7499.4, Firefox 144.0.2"
+        },
+        "version-158": {
+          "t": "Version 1.58",
+          "v": "Chromium 145.0.7632.6, Firefox 146.0.1"
+        },
+        "version-159": {
+          "t": "Version 1.59",
+          "v": "Chromium 147.0.7727.15, Firefox 148.0.2"
+        },
+        "version-160": {
+          "t": "Version 1.60",
+          "v": "Chromium 148.0.7778.96, Firefox 150.0.2"
+        },
+        "version-161": {
+          "t": "Version 1.61",
+          "v": "Chromium 149.0.7827.55, Firefox 151.0"
+        },
+        "version-162": {
+          "t": "Version 1.62",
+          "v": "Chromium 151.0.7922.34, Firefox 153.0"
+        },
+        "version-163": {
+          "t": "Version 1.63",
+          "v": "Chromium 153.0.8010.12, Firefox 155.0"
+        },
+        "version-164": {
+          "t": "Version 1.64",
+          "v": "Chromium 156.0.8078.4, Firefox 157.0"
+        },
+        "version-165": {
+          "t": "Version 1.65",
+          "v": "Chromium 158.0.8127.18, Firefox 159.0"
+        },
+        "version-166": {
+          "t": "Version 1.66",
+          "v": "Chromium 160.0.8195.19, Firefox 162.0"
+        },
+        "version-17": {
+          "t": "Version 1.7",
+          "v": "Chromium 89.0.4344.0"
+        },
+        "version-18": {
+          "t": "Version 1.8",
+          "v": "Chromium 90.0.4392.0"
+        },
+        "version-19": {
+          "t": "Version 1.9",
+          "v": "Chromium 90.0.4421.0"
+        }
+      }
+    },
+    "playwright-api": {
+      "items": {
+        "web-mcp-call-tool": {
+          "t": "callTool",
+          "v": "Added in v1.64"
+        },
+        "web-mcp-call-tool:input": {
+          "t": "callTool: input"
+        },
+        "web-mcp-call-tool:name": {
+          "t": "callTool: name"
+        },
+        "web-mcp-call-tool:options": {
+          "t": "callTool: options"
+        },
+        "web-mcp-call-tool:timeout": {
+          "t": "callTool: timeout"
+        },
+        "web-mcp-tools": {
+          "t": "tools",
+          "v": "Added in v1.64"
+        },
+        "web-mcp-tools:annotations": {
+          "t": "tools: annotations"
+        },
+        "web-mcp-tools:consequential": {
+          "t": "tools: consequential"
+        },
+        "web-mcp-tools:description": {
+          "t": "tools: description"
+        },
+        "web-mcp-tools:inputSchema": {
+          "t": "tools: inputSchema"
+        },
+        "web-mcp-tools:name": {
+          "t": "tools: name"
+        },
+        "web-mcp-tools:readOnly": {
+          "t": "tools: readOnly"
+        },
+        "web-mcp-tools:timeout": {
+          "t": "tools: timeout"
+        },
+        "web-mcp-tools:untrustedContent": {
+          "t": "tools: untrustedContent"
+        }
+      }
+    },
+    "spec-commits": {
+      "items": {
+        "0c3e712f1743638a299cd8e1a4777ceeaec3cbc8": {
+          "t": "Describe the traversable scope of `getTools()` (#382)"
+        },
+        "14b6d535331f7130f457b5d4d3c1c7df1cd725ca": {
+          "t": "Introduce the `Tool` interface (#348)"
+        },
+        "1fb314bc5a3c1acdacc9ee43791354432b897941": {
+          "t": "Add Opera to implementation status (#412)"
+        },
+        "47e2b993ea9fd0599ffca3f58588eb3fd5f474f2": {
+          "t": "Signal tool stability with waitForToolsUntil() for user agent observa…"
+        },
+        "4c7ed4455a22eaccd58918d56dd87a738ad502b1": {
+          "t": "Update continuations explainer to match the implementation in Blink. …"
+        },
+        "51ed75653aaa7f174f8dbe05d1bc327359bbc57c": {
+          "t": "Discuss general agent ecosystem risks and link to agent security guid…"
+        },
+        "56b8e7a74a312c4298858f8211388a536b835339": {
+          "t": "Update Leo AI chat WebMCP support from experimental to default (#383)"
+        },
+        "610fec75a6f86d1b098fc2de844200674d156d56": {
+          "t": "Drop the stale native-agents note from the security questionnaire (#269)"
+        },
+        "6838130ef3e930c8e1a9f98375c13d9133d61aba": {
+          "t": "Document cross-origin tool exposure and two-sided opt-in in Section 6…"
+        },
+        "6cd745ac8a186122bd3f4aeaeb1d6cfa820251d2": {
+          "t": "Add `outputSchema` to `ModelContextTool` and `RegisteredTool` (#254)"
+        },
+        "6e0eaa0ab201d1e93d6a42ee297e38ef4dcb6b59": {
+          "t": "Default `exposedTo` to an empty sequence (#404)"
+        },
+        "75671168a83779c5bfdc9fcfda6b325ac88e3d29": {
+          "t": "Introduce generic tool calling explainer (#375)"
+        },
+        "818b5c0492a8a23a4ee8bc3d988416684a380f3f": {
+          "t": "Throw when schemas and object input arguments JSON serialize to a non…"
+        },
+        "81a3bafbf572716076bf756628cc9ea9e0d589f5": {
+          "t": "Fix editorial nits in index.bs (#396)"
+        },
+        "a768d04b4f9ac7f3d4357671db9686675d52c8e5": {
+          "t": "Link to the @w3c/webmcp-polyfill npm package (#387)"
+        },
+        "aa1b51cf61aef6ed849b0e9e732617fd57872757": {
+          "t": "Track each `ModelContext`'s associated Document (#380)"
+        },
+        "cb3d16964ab3e92cfd5f09901ed0504373a906e8": {
+          "t": "Add new editor (#352)"
+        },
+        "f23f4c290975d72c38c57f5b1fc35e5e5b202d28": {
+          "t": "Track each waitForToolsUntil() call separately (#400)"
+        },
+        "f2f2ae2294ede134bf90f9c7b35ab3e163e27379": {
+          "t": "Fire `toolactivated` event after invoking execute (#371)"
+        },
+        "fbd0012b77e8277498ff0172d9a66226542abbe5": {
+          "t": "Improve waitForToolsUntil() example (#395)"
+        }
+      }
+    },
+    "implementation-status": {
+      "items": {
+        "brave": {
+          "t": "Brave"
+        },
+        "browser-and-agent-implementation-status": {
+          "t": "Browser and Agent Implementation Status"
+        },
+        "chatgpt-desktop": {
+          "t": "ChatGPT Desktop"
+        },
+        "chrome": {
+          "t": "Chrome"
+        },
+        "edge": {
+          "t": "Edge"
+        },
+        "firefox": {
+          "t": "Firefox"
+        },
+        "meta-ray-ban-display": {
+          "t": "Meta Ray-Ban Display"
+        },
+        "opera": {
+          "t": "Opera"
+        },
+        "safari": {
+          "t": "Safari"
+        }
+      }
+    },
+    "firefox": {
+      "items": {
+        "2018320": {
+          "t": "Add implementation of the content-process only version of imperative WebMCP",
+          "v": "RESOLVED FIXED 150 Branch"
+        },
+        "2018323": {
+          "t": "Add a main-process service for enumeration and invocation of WebMCP tools",
+          "v": "RESOLVED FIXED 150 Branch"
+        },
+        "2018326": {
+          "t": "Add conversion of form elements to WebMCP tools",
+          "v": "NEW"
+        },
+        "2019124": {
+          "t": "Add WebMCP extension API",
+          "v": "NEW"
+        },
+        "2019743": {
+          "t": "Allow iframes to register WebMCP tools",
+          "v": "NEW"
+        },
+        "2022028": {
+          "t": "Add WebMCP Webdriver API",
+          "v": "NEW"
+        },
+        "2022029": {
+          "t": "Add WebMCP form-derived tool invocation",
+          "v": "NEW"
+        },
+        "2025548": {
+          "t": "Update unregisterTool to accept a ModelContextTool",
+          "v": "NEW"
+        }
+      }
+    }
+  }
+}

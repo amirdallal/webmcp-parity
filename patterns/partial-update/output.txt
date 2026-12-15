@@ -1,0 +1,14 @@
+effect-parity/state-diverged (default severity: high)
+  The tool path and the UI path ended in different states, so an agent and a person get different outcomes.
+  tool call:   add_to_cart {}
+  tool result: "Added. Cart has 2 items."
+  state read by: the default reader (accessibility snapshot)
+  differences:
+    screen:
+      only after the tool path: - paragraph: "Total: $8.00"
+      only after the UI path: - paragraph: "Total: $16.00"
+      only after the UI path: - paragraph: Free shipping on this order.
+Next step:
+  Make the tool and the UI call the same function, so both apply the same rules.
+  If the difference comes from state outside the browser (a server cart, a database), add a reset hook:
+  test.use({ webmcpParity: { reset } }), so both paths start equal.

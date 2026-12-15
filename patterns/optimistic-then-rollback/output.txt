@@ -1,0 +1,10 @@
+result-honesty/did-not-hold (default severity: medium)
+  The page matched the result when the tool returned, but not once it settled: the change was undone or replaced, so the agent believes something that is no longer true.
+  tool call:   add_to_cart {}
+  tool result: "Added. Cart has 1 items."
+  count:
+    the result says: "1"
+    the page shows:  "0"
+  (the moment the tool returned, the page matched; after it settled, it no longer did)
+Next step:
+  Return success only after the change is confirmed (await the server's answer inside execute()), or return isError: true when it is refused.

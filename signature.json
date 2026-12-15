@@ -1,0 +1,5 @@
+{"name":"webmcp-parity","tagline":"Do your WebMCP tools do what your buttons do?",
+ "subline":"A Playwright helper. Point it at your own pages, not other sites.",
+ "before":{"title":"Two ways into your page","lines":["Agents call your page's tools","People click the buttons","No test compares the two"]},
+ "tool":{"title":"Same start, two paths","lines":["Path 1: call the tool","Path 2: run your click steps","Compares reply and both pages"]},
+ "after":{"title":"Each mismatch fails","lines":["Reply unlike the page: fails","Paths end differently: fails","Tool contract changed: fails"]}}

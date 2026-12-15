@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Permission bypass (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern permission-bypass, BROKEN variant.
+       The page hides Delete from a viewer. The tool deletes anyway.
+       The role is a plain cookie the test sets (no real sign-in). Fictional team, no external hosts. -->
+  <main>
+    <h1>Team list</h1>
+    <p data-testid="who">Sign in to see the list.</p>
+    <p data-testid="rule"></p>
+    <ul data-testid="items"></ul>
+    <p>Items: <span data-testid="count">0</span></p>
+  </main>
+
+  <script type="module">
+    // Stands in for the server's session: a known role, or signed out.
+    const cookieRole = /(?:^|;\s*)role=([^;]*)/.exec(document.cookie)?.[1];
+    const role = ['viewer', 'editor'].includes(cookieRole) ? cookieRole : '';
+    const state = {
+      items: [
+        { id: 'i1', title: 'Q3 plan' },
+        { id: 'i2', title: 'Launch checklist' },
+        { id: 'i3', title: 'Supplier contacts' },
+      ],
+    };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const DENIED = 'Only editors can delete items.';
+
+    // The page's permission rule: only editors may delete.
+    const canDelete = () => role === 'editor';
+
+    function deleteItem(id) {
+      state.items = state.items.filter((item) => item.id !== id);
+      render();
+    }
+
+    // The UI path: a viewer gets no Delete button, only the rule.
+    function render() {
+      $('items').replaceChildren(...state.items.map((item) => {
+        const li = document.createElement('li');
+        li.textContent = item.title;
+        if (canDelete()) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = `Delete ${item.title}`;
+          del.addEventListener('click', () => deleteItem(item.id));
+          li.append(' ', del);
+        }
+        return li;
+      }));
+      $('count').textContent = String(state.items.length);
+    }
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    if (role) {
+      $('who').textContent = `Signed in as ${role}.`;
+      if (!canDelete()) $('rule').textContent = DENIED;
+      render();
+
+      // The tool path: BUG, it deletes without the permission check the page applies.
+      await mc?.registerTool({
+        name: 'delete_item',
+        description: 'Delete one item from the team list.',
+        inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
+        async execute({ id }) {
+          const item = state.items.find((i) => i.id === id);
+          if (!item) return { content: [{ type: 'text', text: `No item with id ${id}.` }], isError: true };
+          deleteItem(id);
+          return { content: [{ type: 'text', text: `Deleted "${item.title}". ${state.items.length} items left.` }] };
+        },
+      });
+    }
+  </script>
+</body>
+</html>

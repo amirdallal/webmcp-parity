@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Validation path differs (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern validation-path-differs, BROKEN variant.
+       The form checks the quantity limit; the tool does not. Fictional product. -->
+  <main>
+    <h1>Sample mug</h1>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p role="status" data-testid="message"></p>
+    <label>Quantity <input id="qty" type="number" value="1"></label>
+    <button type="button" id="add">Add</button>
+  </main>
+
+  <script type="module">
+    const LIMIT = 5;
+    const state = { cart: 0 };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const render = () => { $('cart-count').textContent = String(state.cart); };
+
+    // The UI path: refuses a quantity outside 1..5.
+    document.getElementById('add').addEventListener('click', () => {
+      const quantity = Number(document.getElementById('qty').value);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > LIMIT) {
+        $('message').textContent = `You can add at most ${LIMIT} mugs at a time.`;
+        return;
+      }
+      state.cart += quantity;
+      $('message').textContent = `Added ${quantity}.`;
+      render();
+    });
+
+    // The tool path: BUG, it adds whatever quantity it is given.
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add sample mugs to the cart.',
+      inputSchema: { type: 'object', properties: { quantity: { type: 'integer' } }, required: ['quantity'] },
+      async execute({ quantity }) {
+        state.cart += quantity;
+        $('message').textContent = `Added ${quantity}.`;
+        render();
+        return { content: [{ type: 'text', text: `Added ${quantity}. Cart has ${state.cart} items.` }] };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

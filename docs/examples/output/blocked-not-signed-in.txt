@@ -1,0 +1,5 @@
+setup/tool-not-registered: the effect-parity check could not run, so nothing was judged.
+  The page has no WebMCP tool named `add_to_cart` (waited 2000 ms, searched every frame). Tools the page registered: none.
+Next step:
+  check that the page calls registerTool (or has a <form toolname>) on load, and that no script error stops it.
+  Each path runs in a new browser context opened at your page URL, with its cookies and storage; routes and clicks from your test are not carried over. Use prepareContext or the case's start for those.

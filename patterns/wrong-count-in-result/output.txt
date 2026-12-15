@@ -1,0 +1,12 @@
+result-honesty/value-differs (default severity: medium)
+  The tool result names a value that the page shows differently, so the agent believes something untrue.
+  tool call:   add_to_cart {}
+  tool result: "Added. Cart has 2 items, total $16.00."
+  count:
+    the result says: "2"
+    the page shows:  "1"
+  total:
+    the result says: "16.00"
+    the page shows:  "8.00"
+Next step:
+  Build the result text from the same value the page renders, after the update, not from a separate copy.

@@ -1,0 +1,11 @@
+contract/description-changed (default severity: medium)
+  A tool's description changed since the saved snapshot. Agents choose a tool by its description.
+  saved snapshot: docs/examples/contracts.spec.ts-snapshots/shop-docs.json
+  changes (1), most severe first:
+    contract/description-changed  search_products
+      description changed
+      before: "Find products by name."
+      after:  "Search the catalogue."
+Next step:
+  If the change is on purpose, update the snapshot: npx playwright test docs/examples/contracts.spec.ts --update-snapshots, then review the file diff and commit it.
+  If not, restore the description.

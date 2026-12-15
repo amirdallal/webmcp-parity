@@ -1,0 +1,153 @@
+name: canary
+
+# Weekly early warning that a browser or Playwright release moved the WebMCP API, before a user meets a
+# confusing red check. It runs the live API probe and the pattern catalogue on the newest Playwright releases
+# and Chrome Beta, plus the WebMCP watcher, and on failure opens or updates ONE issue in this repository.
+#
+# Every job runs on a public repository only; a private copy skips them all. Both conditions in each job's
+# `if` must hold: `private == false` alone would also be true if
+# the event carried no repository, while `visibility == 'public'` is false then.
+# What to do with an issue it opens: docs/maintainers/webmcp-watch.md, "The weekly canary".
+on:
+  schedule:
+    - cron: '23 7 * * 1' # Mondays 07:23 UTC, off the hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canary
+  cancel-in-progress: false
+
+jobs:
+  browsers:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Newest stable Playwright and its bundled Chromium: does upgrading today break users?
+          - leg: playwright-latest
+            playwright: latest
+            install: --with-deps --only-shell chromium
+            channel: ''
+          # Playwright's next release and its newer Chromium: lead time before that ships.
+          - leg: playwright-next
+            playwright: next
+            install: --with-deps --only-shell chromium
+            channel: ''
+          # Chrome Beta on the pinned Playwright, so only the browser moves (x64 Linux only).
+          - leg: chrome-beta
+            playwright: ''
+            install: --with-deps chrome-beta
+            channel: chrome-beta
+    env:
+      WEBMCP_CANARY: '1'
+      WEBMCP_CANARY_CHANNEL: ${{ matrix.channel }}
+      PLAYWRIGHT_VERSION: ${{ matrix.playwright }}
+      INSTALL_ARGS: ${{ matrix.install }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Use the newest Playwright
+        if: matrix.playwright != ''
+        run: npm i --no-save "@playwright/test@$PLAYWRIGHT_VERSION"
+      - run: npx playwright install $INSTALL_ARGS
+      - name: Browser and Playwright versions
+        if: always()
+        run: |
+          mkdir -p canary
+          # No pipefail on purpose: a browser that cannot launch is reported by the next step, not here.
+          node scripts/canary-version.mjs | tee canary/version.txt
+      - name: Live API probe and pattern catalogue
+        id: run
+        run: |
+          set -o pipefail
+          npx playwright test --project=canary --retries=2 --reporter=line 2>&1 | tee canary/output.txt
+      - name: Record the outcome
+        if: always()
+        env:
+          OUTCOME: ${{ steps.run.outcome }}
+        run: |
+          mkdir -p canary
+          echo "$OUTCOME" > canary/outcome.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canary-${{ matrix.leg }}
+          path: canary/
+          retention-days: 30
+
+  watch:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Report only: the state file is updated by a maintainer, never by CI. Exit 1 (no source read) is
+      # retried once, a minute later, since it is usually the network.
+      - name: WebMCP watcher
+        id: watch
+        run: |
+          mkdir -p canary-watch
+          code=0
+          node scripts/webmcp-watch.mjs > canary-watch/watch.txt 2>&1 || code=$?
+          if [ "$code" = 1 ]; then
+            sleep 60
+            code=0
+            node scripts/webmcp-watch.mjs > canary-watch/watch.txt 2>&1 || code=$?
+          fi
+          cat canary-watch/watch.txt
+          echo "$code" > canary-watch/code.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canary-watch
+          path: canary-watch/
+          retention-days: 30
+      # Exit 10 (something new) or 1 fails the job; warnings at exit 0 are caught by the report step.
+      - name: Fail when the watcher found something
+        env:
+          CODE: ${{ steps.watch.outputs.code }}
+        run: |
+          if grep -q '^Warnings (' canary-watch/watch.txt; then echo "The watcher printed warnings."; exit 1; fi
+          exit "$CODE"
+
+  report:
+    needs: [browsers, watch]
+    if: >-
+      always() &&
+      github.event.repository.private == false && github.event.repository.visibility == 'public' &&
+      (needs.browsers.result == 'failure' || needs.watch.result == 'failure' ||
+       needs.browsers.result == 'cancelled' || needs.watch.result == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: canary-*
+          path: canary
+      # One issue in this repository only: the script refuses any repository but $GITHUB_REPOSITORY.
+      - name: Open or update the canary issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/canary-issue.mjs --dir canary --legs playwright-latest,playwright-next,chrome-beta --expect-watch --run-url "$RUN_URL"

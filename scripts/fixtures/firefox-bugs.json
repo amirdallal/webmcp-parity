@@ -1,0 +1,60 @@
+{
+  "bugs": [
+    {
+      "id": 2018320,
+      "resolution": "FIXED",
+      "status": "RESOLVED",
+      "summary": "Add implementation of the content-process only version of imperative WebMCP",
+      "target_milestone": "150 Branch"
+    },
+    {
+      "id": 2018323,
+      "resolution": "FIXED",
+      "status": "RESOLVED",
+      "summary": "Add a main-process service for enumeration and invocation of WebMCP tools",
+      "target_milestone": "150 Branch"
+    },
+    {
+      "id": 2018326,
+      "resolution": "",
+      "status": "NEW",
+      "summary": "Add conversion of form elements to WebMCP tools",
+      "target_milestone": "---"
+    },
+    {
+      "id": 2019124,
+      "resolution": "",
+      "status": "NEW",
+      "summary": "Add WebMCP extension API",
+      "target_milestone": "---"
+    },
+    {
+      "id": 2019743,
+      "resolution": "",
+      "status": "NEW",
+      "summary": "Allow iframes to register WebMCP tools",
+      "target_milestone": "---"
+    },
+    {
+      "id": 2022028,
+      "resolution": "",
+      "status": "NEW",
+      "summary": "Add WebMCP Webdriver API",
+      "target_milestone": "---"
+    },
+    {
+      "id": 2022029,
+      "resolution": "",
+      "status": "NEW",
+      "summary": "Add WebMCP form-derived tool invocation",
+      "target_milestone": "---"
+    },
+    {
+      "id": 2025548,
+      "resolution": "",
+      "status": "NEW",
+      "summary": "Update unregisterTool to accept a ModelContextTool",
+      "target_milestone": "---"
+    }
+  ]
+}

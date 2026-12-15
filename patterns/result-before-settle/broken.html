@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Result before settle (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern result-before-settle, BROKEN variant.
+       The tool returns before the slow cart update reaches the page. Fictional product. -->
+  <main>
+    <h1>Sample mug</h1>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <button type="button" id="add">Add to cart</button>
+  </main>
+
+  <script type="module">
+    const state = { cart: 0 };
+    const render = () => {
+      document.querySelector('[data-testid="cart-count"]').textContent = String(state.cart);
+    };
+    // Stands in for a save that takes a moment (a network call, a worker).
+    const save = () => new Promise((resolve) => setTimeout(resolve, 300));
+    async function addToCart() {
+      await save();
+      state.cart += 1;
+      render();
+    }
+
+    document.getElementById('add').addEventListener('click', () => { addToCart(); });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug to the cart.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        // BUG: starts the update and returns without waiting for it.
+        addToCart();
+        return { content: [{ type: 'text', text: `Added. Cart has ${state.cart + 1} items.` }] };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample Shop (fixed)</title>
+  <link rel="stylesheet" href="store.css">
+</head>
+<body>
+  <!-- The demo store, FIXED variant. Fictional shop, no external hosts.
+       The "Add to cart" button and the add_to_cart tool call the same function, so both check stock. -->
+  <main></main>
+  <script type="module">
+    import { addToCart, modelContext } from './store.js';
+
+    await modelContext?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add one of a product to the cart, by product id.',
+      inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
+      async execute({ id }) {
+        // The fix: the same function the button calls, so the same stock check.
+        const r = addToCart(id);
+        return { content: [{ type: 'text', text: r.text }], isError: !r.ok };
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "name": "webmcp-parity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Check that a page's WebMCP tools and its UI agree.",
+  "license": "MIT",
+  "author": "Amir Dallal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirdallal/webmcp-parity.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./demo": {
+      "types": "./dist/demo/index.d.ts",
+      "default": "./dist/demo/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "docs/examples/first-red-check.example.ts",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "skills"
+  ],
+  "bin": {
+    "webmcp-parity": "./bin/webmcp-parity.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "playwright test --project=unit",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "patterns:update": "playwright test --project=chromium patterns --update-snapshots",
+    "patterns:update:firefox": "playwright test --project=firefox patterns --update-snapshots",
+    "test:docs": "playwright test --project=docs",
+    "test:docs:firefox": "playwright test --project=docs-firefox",
+    "docs:check": "node scripts/docs-check.mjs",
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "demo:record": "node scripts/record-demo.mjs",
+    "demo:record:honesty": "node scripts/record-demo.mjs result-honesty",
+    "check:agent-files": "node scripts/agent-files-check.mjs",
+    "docs:typecheck": "node scripts/docs-typecheck.mjs",
+    "docs:dev": "npx --yes vitepress@1.6.4 dev docs",
+    "docs:build": "npx --yes vitepress@1.6.4 build docs",
+    "test": "tsc --noEmit && playwright test --project=unit && node --test \"scripts/*.test.mjs\""
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.64 <2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2"
+  }
+}

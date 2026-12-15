@@ -1,0 +1,94 @@
+name: ci
+
+# Pull requests only.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Typecheck, unit tests, then the adapter tests and the whole pattern catalogue on bundled
+  # Chromium (headless shell only: the smallest download that runs WebMCP).
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx playwright test --project=unit
+      # The WebMCP watcher's own tests (no network). A glob, not a folder: `node --test scripts/` fails on Node 21+.
+      - run: node --test "scripts/*.test.mjs"
+      - name: Agent files name only real exports and reason codes
+        run: npm run check:agent-files
+      - name: Every TypeScript block in README, AGENTS.md and the skill compiles
+        run: npm run docs:typecheck
+      # PNGs are rendered at the publish gate (readme_check.py --publish), never in everyday CI.
+      - name: README follows the standard
+        run: python3 scripts/readme_check.py --root .
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Adapter tests and pattern catalogue, bundled Chromium
+        run: npx playwright test --project=chromium
+      - name: Docs check (browser global, links, embedded code)
+        run: node scripts/docs-check.mjs
+      - name: Docs examples, bundled Chromium
+        run: npx playwright test --project=docs
+      - name: First run from a clean folder, against the npm pack tarball
+        run: node scripts/pack-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-results-chromium
+          path: ci-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Firefox 162 with the two dom.modelcontext.* prefs: imperative tools, main frame only.
+  # Declarative and iframe tests are tagged @chromium-only and skipped here.
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps firefox
+      - name: Adapter tests and pattern catalogue, bundled Firefox
+        run: npx playwright test --project=firefox
+      # Every docs example registers imperative tools, which Firefox 162 lists.
+      - name: Docs examples, bundled Firefox
+        run: npx playwright test --project=docs-firefox
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-results-firefox
+          path: ci-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The VitePress docs site (docs/.vitepress/). Built on every pull request so a broken page or link fails here;
+  # never deployed from this workflow. GitHub Pages is switched on at the publish flip.
+  docs-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the docs site
+        run: npm run docs:build

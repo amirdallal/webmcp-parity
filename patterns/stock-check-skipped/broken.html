@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stock check skipped (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern stock-check-skipped, BROKEN variant.
+       The button checks stock. The tool does not. Fictional product, no external hosts. -->
+  <main>
+    <h1>Sample mug</h1>
+    <p>In stock: <span data-testid="stock">0</span></p>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p role="status" data-testid="message"></p>
+    <button type="button" id="add">Add to cart</button>
+  </main>
+
+  <script type="module">
+    const state = { stock: 0, cart: 0 };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const render = () => {
+      $('stock').textContent = String(state.stock);
+      $('cart-count').textContent = String(state.cart);
+    };
+
+    // The UI path: refuses when nothing is in stock.
+    document.getElementById('add').addEventListener('click', () => {
+      if (state.stock < 1) {
+        $('message').textContent = 'Sorry, this item is out of stock.';
+        return;
+      }
+      state.stock -= 1;
+      state.cart += 1;
+      $('message').textContent = 'Added to cart.';
+      render();
+    });
+
+    // The tool path: BUG, it skips the stock check the button performs.
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug to the cart.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        state.cart += 1;
+        $('message').textContent = 'Added to cart.';
+        render();
+        return { content: [{ type: 'text', text: `Added. Cart has ${state.cart} items.` }] };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

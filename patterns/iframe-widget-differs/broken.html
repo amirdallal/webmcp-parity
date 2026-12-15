@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Iframe widget differs (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern iframe-widget-differs, BROKEN variant.
+       A booking widget runs in an iframe and registers its own tool. Its button keeps the limit
+       of 2 tickets per order. Its tool does not. Fictional class, no external hosts. -->
+  <main>
+    <h1>Evening pottery class</h1>
+    <p>Book your tickets in the widget below.</p>
+    <iframe id="booking" title="Booking widget" width="360" height="200"></iframe>
+  </main>
+
+  <!-- The widget's own page. A real widget is served from its own URL; srcdoc keeps the fixture in one file. -->
+  <template id="widget">
+    <p>Tickets in your order: <span data-testid="tickets">0</span></p>
+    <label>How many <input type="number" id="count" value="1" min="1"></label>
+    <button type="button" id="book">Book</button>
+    <p role="status" data-testid="message"></p>
+    <script type="module">
+      const LIMIT = 2;
+      const state = { tickets: 0 };
+      const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+      const render = () => { $('tickets').textContent = String(state.tickets); };
+
+      // The UI path: the button keeps the limit per order.
+      document.getElementById('book').addEventListener('click', () => {
+        const count = Number(document.getElementById('count').value);
+        if (state.tickets + count > LIMIT) {
+          $('message').textContent = `Sorry, the limit is ${LIMIT} tickets per order.`;
+          return;
+        }
+        state.tickets += count;
+        $('message').textContent = `Booked ${count}.`;
+        render();
+      });
+
+      // The tool path: BUG, it books any number and skips the limit the button keeps.
+      const mc = document.modelContext ?? navigator.modelContext;
+      await mc?.registerTool({
+        name: 'book_tickets',
+        description: 'Book tickets for the evening pottery class.',
+        inputSchema: { type: 'object', properties: { count: { type: 'number', minimum: 1 } }, required: ['count'] },
+        async execute({ count }) {
+          state.tickets += count;
+          $('message').textContent = `Booked ${count}.`;
+          render();
+          return { content: [{ type: 'text', text: `Booked ${count}. Your order has ${state.tickets} tickets.` }] };
+        },
+      });
+
+      render();
+    </script>
+  </template>
+
+  <script>
+    document.getElementById('booking').srcdoc = document.getElementById('widget').innerHTML;
+  </script>
+</body>
+</html>

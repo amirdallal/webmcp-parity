@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "webmcp-parity": ["./src/index.ts"],
+      "webmcp-parity/demo": ["./src/demo/index.ts"]
+    }
+  },
+  "include": ["playwright.config.ts", "src/**/*.ts", "tests/**/*.ts", "patterns/**/*.ts", "scratch/**/*.ts", "docs/**/*.ts"]
+}

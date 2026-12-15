@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample Shop (broken)</title>
+  <link rel="stylesheet" href="store.css">
+</head>
+<body>
+  <!-- The demo store, BROKEN variant. Fictional shop, no external hosts.
+       The "Add to cart" button checks stock. The add_to_cart tool does not. -->
+  <main></main>
+  <script type="module">
+    import { find, putInCart, modelContext } from './store.js';
+
+    await modelContext?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add one of a product to the cart, by product id.',
+      inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
+      async execute({ id }) {
+        const p = find(id);
+        if (!p) return { content: [{ type: 'text', text: 'There is no such product.' }], isError: true };
+        // BUG: the button calls addToCart(), which refuses when none is left. The tool skips that check.
+        return { content: [{ type: 'text', text: putInCart(p) }] };
+      },
+    });
+  </script>
+</body>
+</html>

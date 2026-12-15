@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your cart</title>
+</head>
+<body>
+  <!-- A fictional signed-in page for the docs examples (start both paths from the same place).
+       It needs the session cookie that signin.html sets, and it keeps the cart on the "server"
+       (the /api/cart route in site.ts), so a cart change outlives the browser context.
+       Served at https://shop.test/account.html by site.ts. -->
+  <main>
+    <h1>Your cart</h1>
+    <p data-testid="who"></p>
+    <p>Cart: <span data-testid="cart-count">…</span> items</p>
+    <button type="button" id="add">Add a sample mug</button>
+  </main>
+
+  <script type="module">
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const signedIn = document.cookie.split('; ').includes('session=sample-user');
+    const show = (cart) => { $('cart-count').textContent = String(cart.count); };
+
+    async function addToCart() {
+      const cart = await (await fetch('/api/cart', { method: 'POST' })).json();
+      show(cart);
+      return `Added. Cart has ${cart.count} items.`;
+    }
+
+    if (!signedIn) {
+      $('who').textContent = 'Please sign in to see your cart.';
+      document.getElementById('add').disabled = true;
+    } else {
+      $('who').textContent = 'Signed in as Sample User.';
+      show(await (await fetch('/api/cart')).json());
+      document.getElementById('add').addEventListener('click', () => { addToCart(); });
+
+      const mc = document.modelContext ?? navigator.modelContext;
+      await mc?.registerTool({
+        name: 'add_to_cart',
+        description: 'Add a sample mug to the signed-in cart.',
+        inputSchema: { type: 'object', properties: {} },
+        async execute() {
+          return { content: [{ type: 'text', text: await addToCart() }] };
+        },
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trimmed fixture of https://github.com/webmachinelearning/webmcp/commits/main.atom, saved 2026-12-14. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/1fb314bc5a3c1acdacc9ee43791354432b897941</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/1fb314bc5a3c1acdacc9ee43791354432b897941"/>
+    <title>
+        Add Opera to implementation status (#412)
+    </title>
+    <updated>2026-12-10T13:56:00Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/818b5c0492a8a23a4ee8bc3d988416684a380f3f</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/818b5c0492a8a23a4ee8bc3d988416684a380f3f"/>
+    <title>
+        Throw when schemas and object input arguments JSON serialize to a non…
+    </title>
+    <updated>2026-12-08T10:52:16Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/6e0eaa0ab201d1e93d6a42ee297e38ef4dcb6b59</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/6e0eaa0ab201d1e93d6a42ee297e38ef4dcb6b59"/>
+    <title>
+        Default `exposedTo` to an empty sequence (#404)
+    </title>
+    <updated>2026-12-04T17:20:18Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/81a3bafbf572716076bf756628cc9ea9e0d589f5</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/81a3bafbf572716076bf756628cc9ea9e0d589f5"/>
+    <title>
+        Fix editorial nits in index.bs (#396)
+    </title>
+    <updated>2026-12-03T15:16:08Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/75671168a83779c5bfdc9fcfda6b325ac88e3d29</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/75671168a83779c5bfdc9fcfda6b325ac88e3d29"/>
+    <title>
+        Introduce generic tool calling explainer (#375)
+    </title>
+    <updated>2026-12-02T20:27:06Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f23f4c290975d72c38c57f5b1fc35e5e5b202d28</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/f23f4c290975d72c38c57f5b1fc35e5e5b202d28"/>
+    <title>
+        Track each waitForToolsUntil() call separately (#400)
+    </title>
+    <updated>2026-12-01T19:23:54Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/fbd0012b77e8277498ff0172d9a66226542abbe5</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/fbd0012b77e8277498ff0172d9a66226542abbe5"/>
+    <title>
+        Improve waitForToolsUntil() example (#395)
+    </title>
+    <updated>2026-11-29T19:26:10Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/47e2b993ea9fd0599ffca3f58588eb3fd5f474f2</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/47e2b993ea9fd0599ffca3f58588eb3fd5f474f2"/>
+    <title>
+        Signal tool stability with waitForToolsUntil() for user agent observa…
+    </title>
+    <updated>2026-11-24T03:10:44Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/a768d04b4f9ac7f3d4357671db9686675d52c8e5</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/a768d04b4f9ac7f3d4357671db9686675d52c8e5"/>
+    <title>
+        Link to the @w3c/webmcp-polyfill npm package (#387)
+    </title>
+    <updated>2026-11-23T10:50:07Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/14b6d535331f7130f457b5d4d3c1c7df1cd725ca</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/14b6d535331f7130f457b5d4d3c1c7df1cd725ca"/>
+    <title>
+        Introduce the `Tool` interface (#348)
+    </title>
+    <updated>2026-11-19T18:06:03Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/4c7ed4455a22eaccd58918d56dd87a738ad502b1</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/4c7ed4455a22eaccd58918d56dd87a738ad502b1"/>
+    <title>
+        Update continuations explainer to match the implementation in Blink. …
+    </title>
+    <updated>2026-11-13T16:49:20Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/56b8e7a74a312c4298858f8211388a536b835339</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/56b8e7a74a312c4298858f8211388a536b835339"/>
+    <title>
+        Update Leo AI chat WebMCP support from experimental to default (#383)
+    </title>
+    <updated>2026-11-12T15:17:01Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/0c3e712f1743638a299cd8e1a4777ceeaec3cbc8</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/0c3e712f1743638a299cd8e1a4777ceeaec3cbc8"/>
+    <title>
+        Describe the traversable scope of `getTools()` (#382)
+    </title>
+    <updated>2026-11-11T16:21:29Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/aa1b51cf61aef6ed849b0e9e732617fd57872757</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/aa1b51cf61aef6ed849b0e9e732617fd57872757"/>
+    <title>
+        Track each `ModelContext`&#39;s associated Document (#380)
+    </title>
+    <updated>2026-11-10T20:02:34Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/610fec75a6f86d1b098fc2de844200674d156d56</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/610fec75a6f86d1b098fc2de844200674d156d56"/>
+    <title>
+        Drop the stale native-agents note from the security questionnaire (#269)
+    </title>
+    <updated>2026-11-10T16:24:32Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f2f2ae2294ede134bf90f9c7b35ab3e163e27379</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/f2f2ae2294ede134bf90f9c7b35ab3e163e27379"/>
+    <title>
+        Fire `toolactivated` event after invoking execute (#371)
+    </title>
+    <updated>2026-11-09T15:45:21Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/6cd745ac8a186122bd3f4aeaeb1d6cfa820251d2</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/6cd745ac8a186122bd3f4aeaeb1d6cfa820251d2"/>
+    <title>
+        Add `outputSchema` to `ModelContextTool` and `RegisteredTool` (#254)
+    </title>
+    <updated>2026-11-02T13:10:19Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/6838130ef3e930c8e1a9f98375c13d9133d61aba</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/6838130ef3e930c8e1a9f98375c13d9133d61aba"/>
+    <title>
+        Document cross-origin tool exposure and two-sided opt-in in Section 6…
+    </title>
+    <updated>2026-10-27T11:41:32Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/51ed75653aaa7f174f8dbe05d1bc327359bbc57c</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/51ed75653aaa7f174f8dbe05d1bc327359bbc57c"/>
+    <title>
+        Discuss general agent ecosystem risks and link to agent security guid…
+    </title>
+    <updated>2026-10-20T14:57:14Z</updated>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/cb3d16964ab3e92cfd5f09901ed0504373a906e8</id>
+    <link type="text/html" rel="alternate" href="https://github.com/webmachinelearning/webmcp/commit/cb3d16964ab3e92cfd5f09901ed0504373a906e8"/>
+    <title>
+        Add new editor (#352)
+    </title>
+    <updated>2026-10-20T09:53:18Z</updated>
+  </entry>
+</feed>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Declarative form differs (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern declarative-form-differs, BROKEN variant.
+       The form is also a WebMCP tool (toolname + toolautosubmit). A person's submission checks the
+       quantity limit; the agent's submission returns before that check. Fictional product. -->
+  <main>
+    <h1>Sample mug</h1>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p role="status" data-testid="message"></p>
+    <form id="add" toolname="add_to_cart" tooldescription="Add sample mugs to the cart." toolautosubmit>
+      <label>Quantity <input name="quantity" type="number" value="1"></label>
+      <button type="submit">Add</button>
+    </form>
+  </main>
+
+  <script type="module">
+    const LIMIT = 5;
+    const state = { cart: 0 };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const render = () => { $('cart-count').textContent = String(state.cart); };
+    const form = document.getElementById('add');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const quantity = Number(new FormData(form).get('quantity'));
+
+      // The agent path: BUG, it answers early, assuming the agent's input already matches the
+      // form's schema. The schema has no maximum, so 9 gets through without the check below.
+      if (event.agentInvoked) {
+        state.cart += quantity;
+        $('message').textContent = `Added ${quantity}.`;
+        render();
+        event.respondWith(Promise.resolve(`Added ${quantity}. Cart has ${state.cart} items.`));
+        return;
+      }
+
+      // The person's path: refuses a quantity outside 1..5.
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > LIMIT) {
+        $('message').textContent = `You can add at most ${LIMIT} mugs at a time.`;
+        return;
+      }
+      state.cart += quantity;
+      $('message').textContent = `Added ${quantity}.`;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample mug</title>
+</head>
+<body>
+  <!-- A fictional product page for the docs examples. The button and the tool call the same
+       addToCart(), so the two paths agree. Served at https://shop.test/shop.html by site.ts. -->
+  <main>
+    <h1>Sample mug</h1>
+    <label>Size
+      <select id="size">
+        <option value="small">Small, $8.00</option>
+        <option value="large">Large, $10.00</option>
+      </select>
+    </label>
+    <label>Quantity <input id="qty" type="number" value="1" min="1"></label>
+    <button type="button" id="add">Add to cart</button>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+    <p>Total: $<span data-testid="total">0.00</span></p>
+    <p role="status" data-testid="message"></p>
+  </main>
+
+  <script type="module">
+    const PRICES = { small: 8, large: 10 };
+    const state = { count: 0, total: 0 };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+
+    function addToCart(quantity) {
+      const size = document.getElementById('size').value;
+      state.count += quantity;
+      state.total += quantity * PRICES[size];
+      $('cart-count').textContent = String(state.count);
+      $('total').textContent = state.total.toFixed(2);
+      $('message').textContent = `Added ${quantity} ${size} mug${quantity === 1 ? '' : 's'}.`;
+      return `Added. Cart has ${state.count} items, total $${state.total.toFixed(2)}.`;
+    }
+
+    document.getElementById('add').addEventListener('click', () => {
+      const qty = document.getElementById('qty');
+      addToCart(Number(qty.value) || 1);
+      qty.value = '1';
+    });
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug, in the selected size, to the cart.',
+      inputSchema: { type: 'object', properties: { quantity: { type: 'number', minimum: 1 } } },
+      async execute({ quantity = 1 } = {}) {
+        return { content: [{ type: 'text', text: addToCart(quantity) }] };
+      },
+    });
+  </script>
+</body>
+</html>

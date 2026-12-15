@@ -1,0 +1,16 @@
+effect-parity/state-diverged (default severity: high)
+  The tool path and the UI path ended in different states, so an agent and a person get different outcomes.
+  tool call:   cancel_order {}
+  tool result: "Order cancelled. Status: Cancelled."
+  state read by: your state function
+  differences:
+    status:
+      tool path: "Cancelled"
+      UI path:   "Shipped"
+    note:
+      tool path: ""
+      UI path:   "This order has shipped, so it can no longer be cancelled."
+Next step:
+  Make the tool and the UI call the same function, so both apply the same rules.
+  If the difference comes from state outside the browser (a server cart, a database), add a reset hook:
+  test.use({ webmcpParity: { reset } }), so both paths start equal.

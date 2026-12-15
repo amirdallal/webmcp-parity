@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Result names wrong item (broken)</title>
+</head>
+<body>
+  <!-- Fixture for pattern result-names-wrong-item, BROKEN variant.
+       The tool adds the size it was asked for, but its result names the size picked on the page.
+       Fictional product, no external hosts. -->
+  <main>
+    <h1>Sample mug</h1>
+    <label>Size
+      <select id="size">
+        <option value="small">Small</option>
+        <option value="large">Large</option>
+      </select>
+    </label>
+    <button type="button" id="add">Add to cart</button>
+    <p>Last added: <span data-testid="last-added">nothing yet</span></p>
+    <p>Cart: <span data-testid="cart-count">0</span> items</p>
+  </main>
+
+  <script type="module">
+    const state = { cart: [] };
+    const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+    const sizeSelect = document.getElementById('size');
+    const label = (size) => `Sample mug, ${size}`;
+    const render = () => {
+      $('last-added').textContent = state.cart.length ? label(state.cart.at(-1)) : 'nothing yet';
+      $('cart-count').textContent = String(state.cart.length);
+    };
+
+    function addToCart(size) {
+      state.cart.push(size);
+      render();
+    }
+
+    // The UI path: adds the size picked in the list.
+    document.getElementById('add').addEventListener('click', () => addToCart(sizeSelect.value));
+
+    const mc = document.modelContext ?? navigator.modelContext;
+    await mc?.registerTool({
+      name: 'add_to_cart',
+      description: 'Add the sample mug to the cart in the given size.',
+      inputSchema: { type: 'object', properties: { size: { type: 'string', enum: ['small', 'large'] } }, required: ['size'] },
+      async execute({ size }) {
+        addToCart(size);
+        // BUG: the result names the size picked on the page, not the size the tool added.
+        return { content: [{ type: 'text', text: `Added ${label(sizeSelect.value)}. Cart has ${state.cart.length} items.` }] };
+      },
+    });
+
+    render();
+  </script>
+</body>
+</html>

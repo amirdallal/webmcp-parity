@@ -1,0 +1,10 @@
+result-honesty/not-settled (default severity: low)
+  The page matched the result only after the check waited for it to settle: the tool returned before the page caught up.
+  tool call:   add_to_cart {}
+  tool result: "Added. Cart has 1 items."
+  count:
+    the result says: "1"
+    the page shows:  "0"
+  (read the moment the tool returned; after the page settled, it matched)
+Next step:
+  Await the page update inside execute() before returning the result, so the result is true the moment it arrives.
