@@ -84,4 +84,5 @@ Add a folder; never edit the runner. Copy an existing folder such as
 - Never edit generated files by hand: the `.github/signature-*` files and `readme-snippet.md` come from
   `signature.json` through `scripts/make_signature.py`; the generated blocks in `SKILL.md` come from
   `scripts/agent-files-check.mjs --write`.
-- CI runs on pull requests only. Do not add scheduled or push workflows.
+- CI runs on pull requests and on pushes to `main`; `pages.yml` deploys the docs site from `main`. Do not add
+  another scheduled or push workflow without a new entry in `DECISIONS.md`.

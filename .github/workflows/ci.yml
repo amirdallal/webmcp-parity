@@ -1,14 +1,16 @@
 name: ci
 
-# Pull requests only.
+# Pull requests, and pushes to main so the README's CI badge shows main's real status.
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -79,7 +81,7 @@ jobs:
           retention-days: 14
 
   # The VitePress docs site (docs/.vitepress/). Built on every pull request so a broken page or link fails here;
-  # never deployed from this workflow. GitHub Pages is switched on at the publish flip.
+  # never deployed from this workflow. pages.yml deploys it to GitHub Pages from main.
   docs-site:
     runs-on: ubuntu-latest
     timeout-minutes: 10

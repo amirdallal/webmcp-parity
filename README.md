@@ -15,9 +15,9 @@ A Playwright helper for developers whose pages register WebMCP tools: it fails a
 own buttons disagree.
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
-<!-- Badges to add once each has a result to show: npm version, CI status, OpenSSF Scorecard.
+[![CI](https://github.com/amirdallal/webmcp-parity/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amirdallal/webmcp-parity/actions/workflows/ci.yml?query=branch%3Amain)
+<!-- Badges to add once each has a result to show: npm version, OpenSSF Scorecard.
 [![npm](https://img.shields.io/npm/v/webmcp-parity)](https://www.npmjs.com/package/webmcp-parity)
-[![CI](https://github.com/amirdallal/webmcp-parity/actions/workflows/ci.yml/badge.svg)](https://github.com/amirdallal/webmcp-parity/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/amirdallal/webmcp-parity/badge)](https://scorecard.dev/viewer/?uri=github.com/amirdallal/webmcp-parity)
 -->
 

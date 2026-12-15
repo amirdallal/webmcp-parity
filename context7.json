@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "webmcp-parity",
+  "description": "A Playwright helper for developers whose pages register WebMCP tools: it fails a test when a tool and the page's own buttons disagree.",
+  "folders": ["docs", "patterns"],
+  "excludeFolders": ["patterns/_runner", "docs/maintainers", "docs/.vitepress"]
+}
