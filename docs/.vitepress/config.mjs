@@ -1,5 +1,6 @@
 // The docs site: VitePress, default theme, over the same docs/ folder GitHub shows.
-// CI builds it on every pull request (`npm run docs:build`); this workflow never deploys it.
+// CI builds it on every pull request (`npm run docs:build`); .github/workflows/pages.yml deploys it to GitHub
+// Pages from main, so `base` below must match the repository name.
 //
 // VitePress runs through `npx vitepress@1.6.4`, not as a devDependency, so it never enters package-lock.json
 // (its dependency tree is the docs build's, not the package's). That is also why this file imports nothing from
