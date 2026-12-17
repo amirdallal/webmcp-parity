@@ -102,4 +102,6 @@ jobs:
         run: |
           tag=latest
           if [ "$PRERELEASE" = "true" ]; then tag=next; fi
-          npm publish dist/*.tgz --provenance --access public --ignore-scripts --tag "$tag"
+          # The leading ./ matters: npm reads a bare dist/<name>.tgz as a GitHub "user/repo" shorthand and tries to
+          # clone it over ssh (the v0.1.0 release failed this way).
+          npm publish ./dist/*.tgz --provenance --access public --ignore-scripts --tag "$tag"
