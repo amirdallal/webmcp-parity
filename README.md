@@ -45,11 +45,6 @@ npx playwright install chromium
 npx webmcp-parity demo
 ```
 
-> [!NOTE]
-> `webmcp-parity` is not on npm yet. Until it is, run `npm pack` in a clone of this repo and put the path of the
-> `.tgz` file it writes in place of `webmcp-parity` in the first command. CI runs that path, with Playwright pinned
-> to 1.66.0, from a clean folder on every pull request ([`scripts/pack-smoke.mjs`](scripts/pack-smoke.mjs)).
-
 The last command writes the tutorial's six-line test into the folder, runs it on the demo store's broken variant,
 changes one word to `fixed`, and runs it again. You see red, then green (shortened from a real run):
 

@@ -32,8 +32,7 @@ npx webmcp-parity demo
 ```
 
 The demo writes `webmcp-parity-demo.spec.ts`, runs it red on a broken demo store
-(`effect-parity/state-diverged`), changes one word to `fixed`, and runs it green. Before the package is on npm,
-install the `.tgz` that `npm pack` writes in a clone of the repo instead of `webmcp-parity`.
+(`effect-parity/state-diverged`), changes one word to `fixed`, and runs it green.
 
 The demo test itself, the shortest real use:
 
