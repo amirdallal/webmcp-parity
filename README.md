@@ -16,8 +16,8 @@ own buttons disagree.
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![CI](https://github.com/amirdallal/webmcp-parity/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amirdallal/webmcp-parity/actions/workflows/ci.yml?query=branch%3Amain)
-<!-- Badges to add once each has a result to show: npm version, OpenSSF Scorecard.
 [![npm](https://img.shields.io/npm/v/webmcp-parity)](https://www.npmjs.com/package/webmcp-parity)
+<!-- Badge to add once it has a result to show: OpenSSF Scorecard.
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/amirdallal/webmcp-parity/badge)](https://scorecard.dev/viewer/?uri=github.com/amirdallal/webmcp-parity)
 -->
 
