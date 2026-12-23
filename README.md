@@ -280,5 +280,6 @@ on each fixed one. A script checks that the agent-facing files name only functio
 
 Part of [Amir Dallal's open-source work](https://github.com/amirdallal). Also:
 [checked-skills](https://github.com/amirdallal/checked-skills) ·
+[scar-checks](https://github.com/amirdallal/scar-checks) ·
 [takeout-receipt](https://github.com/amirdallal/takeout-receipt)
 
