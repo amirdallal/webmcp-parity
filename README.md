@@ -45,6 +45,9 @@ npx playwright install chromium
 npx webmcp-parity demo
 ```
 
+On Debian or Ubuntu, make the second command `npx playwright install --with-deps chromium`. It also installs the
+system libraries Chromium needs, and asks for sudo if you are not root.
+
 The last command writes the tutorial's six-line test into the folder, runs it on the demo store's broken variant,
 changes one word to `fixed`, and runs it again. You see red, then green (shortened from a real run):
 
