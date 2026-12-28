@@ -28,7 +28,8 @@ process.on('uncaughtException', (err) => {
   process.exit(1);
 });
 
-const args = process.argv.slice(2);
+// `--browser=firefox` reads the same as `--browser firefox`.
+const args = process.argv.slice(2).flatMap((a) => (a.startsWith('--browser=') ? ['--browser', a.slice('--browser='.length)] : [a]));
 if (args[0] !== 'demo' || args.includes('--help') || args.includes('-h')) {
   say(USAGE);
   process.exit(args[0] === 'demo' || args.includes('--help') || args.includes('-h') ? 0 : 1);
@@ -90,12 +91,17 @@ try {
   const red = run();
   process.stdout.write(red.out);
   if (red.code === 0 || !red.out.includes(RED_CODE)) {
-    const missing = /Executable doesn't exist|npx playwright install/.test(red.out);
+    // Libraries first: Playwright's message about them can also name `npx playwright install`.
+    const next = /cannot open shared object file|Host system is missing dependencies/.test(red.out)
+      ? `npx playwright install --with-deps ${browser}\nThe browser needs Linux system libraries that are not installed. The command asks for sudo if you are not root.`
+      : /Executable doesn't exist|npx playwright install/.test(red.out)
+        ? `npx playwright install ${browser}`
+        : 'read the first error above; it names what is missing.';
     fail([
       red.code === 0
         ? 'The broken store passed, so the demo did not show the mismatch. Please report this as a bug.'
         : `The test did not fail with ${RED_CODE}, so it did not reach the check (see the output above).`,
-      missing ? `Next step: npx playwright install ${browser}` : 'Next step: read the first error above; it names what is missing.',
+      `Next step: ${next}`,
     ]);
   }
   say('');

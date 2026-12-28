@@ -11,10 +11,16 @@ cannot order the mug; an agent can.
 
 ## 1. Install
 
+In a folder with a `package.json` (`npm init -y` makes one; without it, npm may install into a parent folder):
+
 ```sh
-npm i -D webmcp-parity @playwright/test
+npm i -D webmcp-parity @playwright/test@1.66
 npx playwright install chromium
 ```
+
+On Debian or Ubuntu, make the second command `npx playwright install --with-deps chromium`. It also installs the
+system libraries Chromium needs, which a clean machine or container often does not have, and asks for sudo if you
+are not root. On other Linux systems, install those libraries with your package manager.
 
 You need no Playwright config. The `test` from `webmcp-parity` switches WebMCP on in the browser for you.
 

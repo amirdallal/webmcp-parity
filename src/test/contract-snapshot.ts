@@ -69,6 +69,9 @@ function save(file: string, snapshot: ContractSnapshot, testInfo: TestInfo, show
   console.log(`webmcp-parity: saved tool contracts (${snapshot.tools.length} tools) to ${shown}`);
 }
 
+/** A path as the reader's terminal knows it: from the folder the command ran in, not from `testDir`. */
+const fromCwd = (path: string) => relative(process.cwd(), path).replace(/\\/g, '/');
+
 /** Adds the snapshot file, and names this spec in the update command so only its snapshots are rewritten. */
 const withFile = (v: Verdict & { status: 'fail' }, shown: string, spec: string): Verdict => ({
   ...v,
@@ -81,7 +84,7 @@ export async function matchToolContracts(this: ExpectMatcherState, page: Page, o
   const testInfo = test.info();
   const { name: snapshotName, start, ...settings } = options;
   const file = contractSnapshotPath(testInfo, snapshotName);
-  const shown = relative(testInfo.config.rootDir, file).replace(/\\/g, '/');
+  const shown = fromCwd(file);
   const mode = testInfo.config.updateSnapshots;
   const fail = (message: string) => ({ pass: this.isNot, name, message: () => message });
 
@@ -107,7 +110,9 @@ export async function matchToolContracts(this: ExpectMatcherState, page: Page, o
     return { pass: true, name, message: () => `Expected the tool contracts to differ from ${shown}, but they match.` };
   }
   const current = verdict.evidence.actual as ContractSnapshot;
-  const spec = relative(testInfo.config.rootDir, testInfo.file).replace(/\\/g, '/');
+  // Playwright reads the argument as a pattern, and `../` may match nothing: then name the spec from testDir.
+  const fromHere = fromCwd(testInfo.file);
+  const spec = fromHere.startsWith('../') ? relative(testInfo.config.rootDir, testInfo.file).replace(/\\/g, '/') : fromHere;
   const report = () => formatVerdict(withFile(verdict, shown, spec));
   if (this.isNot) return { pass: false, name, message: report }; // .not never writes a snapshot
   const missing = verdict.code === 'contract/no-snapshot';
