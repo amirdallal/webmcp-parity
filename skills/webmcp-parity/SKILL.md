@@ -31,6 +31,8 @@ npx playwright install chromium
 npx webmcp-parity demo
 ```
 
+On Debian or Ubuntu, use `npx playwright install --with-deps chromium`: it also installs the system libraries Chromium needs.
+
 The demo writes `webmcp-parity-demo.spec.ts`, runs it red on a broken demo store
 (`effect-parity/state-diverged`), changes one word to `fixed`, and runs it green.
 
