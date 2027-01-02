@@ -6,7 +6,8 @@ Thank you for wanting to help. Issues and pull requests are welcome.
 
 - For anything larger than a small fix, open an issue first so we can agree on the approach.
 - Keep a pull request to one change. Small pull requests are reviewed faster.
-- Run the checks in the README's Quick start, and the project tests, before you open the pull request.
+- Run the checks before you open the pull request, on Node 22: `npm ci`, then `npm test`. CI runs these and the browser
+  tests too: see [ci.yml](.github/workflows/ci.yml).
 
 ## AI-assisted contributions
 
